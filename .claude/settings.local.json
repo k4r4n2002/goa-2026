@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "Bash(command -v node)",
+      "Bash(command -v npm)",
+      "Bash(command -v npx)",
+      "Bash(/bin/ls -la)",
+      "Bash(/usr/bin/ls -la)",
+      "Bash(npx create-next-app@14 . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm)",
+      "Bash(npx:*)",
+      "Bash(echo $SHELL)",
+      "Bash(echo \"PATH=$PATH\")",
+      "Bash(node:*)"
+    ]
+  }
+}

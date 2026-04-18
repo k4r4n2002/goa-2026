@@ -1,0 +1,14 @@
+{
+  "trip": {
+    "title": "Goa 2026 🌊",
+    "travellers": ["Karan", "Rajesh", "Dhruv", "Chirag", "Atharva"],
+    "dates": "Apr 30 – May 3, 2026",
+    "base": "Abura – Luxurious 2BHK, Candolim"
+  },
+  "days": [
+    { "day": 1, "date": "Thu, Apr 30", "theme": "Arrive & Party", "color": "#FF6B35" },
+    { "day": 2, "date": "Fri, May 1", "theme": "Quiet Beaches & Cooking", "color": "#4ECDC4" },
+    { "day": 3, "date": "Sat, May 2", "theme": "Vagator Vibes", "color": "#A855F7" },
+    { "day": 4, "date": "Sun, May 3", "theme": "Home Time", "color": "#F59E0B" }
+  ]
+}
