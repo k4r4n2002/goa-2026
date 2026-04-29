@@ -40,8 +40,9 @@ export function extractLatLngFromString(input: string): LatLng | null {
 
 export function isShortGoogleMapsUrl(input: string): boolean {
   return /(?:maps\.app\.goo\.gl|goo\.gl\/maps)\//i.test(input);
-}
 
+
+  
 export async function resolveAndExtract(input: string): Promise<LatLng | null> {
   const trimmed = input.trim();
   const direct = extractLatLngFromString(trimmed);
@@ -49,11 +50,10 @@ export async function resolveAndExtract(input: string): Promise<LatLng | null> {
 
   if (isShortGoogleMapsUrl(trimmed)) {
     try {
-      const res = await fetch(
-        `/api/resolve-maps?url=${encodeURIComponent(trimmed)}`
-      );
+      const res = await fetch(`/api/resolve-maps?url=${encodeURIComponent(trimmed)}`);
       if (!res.ok) return null;
-      const data = (await res.json()) as { url?: string };
+      const data = (await res.json()) as { url?: string; coords?: LatLng };
+      if (data.coords) return data.coords;          // ← use pre-extracted coords
       if (data.url) return extractLatLngFromString(data.url);
     } catch {
       return null;
@@ -61,3 +61,6 @@ export async function resolveAndExtract(input: string): Promise<LatLng | null> {
   }
   return null;
 }
+
+}
+
